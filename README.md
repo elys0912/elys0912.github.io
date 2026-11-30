@@ -108,7 +108,7 @@ Windows では、`out/` を配信するサーバー（`npm run preview` など�
 
 見た目を portfolio（別のリポジトリ）と揃えるため、CSS、Markdown・Marp の変換処理、HTML の部品を portfolio から受け取っている。
 
-- `shared/` の下に、portfolio の `frontend/` と同じ相対パスで置く（例 `shared/lib/markdown.ts`、`shared/components/PostList.module.css`）。20 本の内訳は、CSS 8 本、`lib/` 7 本（`css.ts`・`html.ts`・`format.ts`・`markdown-posts.ts`・`markdown.ts`・`marp.ts`・`post-types.ts`）、`parts/` 5 本（`site-header.ts`・`table-of-contents.ts`・`marp-deck.ts`・`post-header.ts`・`post-list-heading.ts`）
+- `shared/` の下に、portfolio の `frontend/` と同じ相対パスで置く（例 `shared/lib/markdown.ts`、`shared/styles/PostList.module.css`）。20 本の内訳は、CSS 8 本、`lib/` 7 本（`css.ts`・`html.ts`・`format.ts`・`markdown-posts.ts`・`markdown.ts`・`marp.ts`・`post-types.ts`）、`parts/` 5 本（`site-header.ts`・`table-of-contents.ts`・`marp-deck.ts`・`post-header.ts`・`post-list-heading.ts`）
 - 並んでいるファイルは `shared-with-blog.txt`（portfolio の `frontend/` からの相対パス）。同期で上書きされるので、このリポジトリでは直さない。直すときは portfolio 側で直して同期する
 - 共有の部品は、サイトで違う値（ナビの項目と現在地、パンくずの先頭、一覧の単位、要約の後ろに足す HTML、Marp の browser script の URL）を引数で受ける。`src/html.ts` が `src/site.ts` の値を渡して呼ぶ
 - 共有しない HTML は `src/html.ts` に書く：一覧のカード、フッター、`<head>`、ページの骨格、サイドバー、タグ、前後の記事、関連記事。ブラウザで動くコード（目次の追従）は `src/client.js`

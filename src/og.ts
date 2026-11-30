@@ -83,7 +83,7 @@ async function takeScreenshot(chromePath: string, htmlFile: string, imageFile: s
 }
 
 /**
- * OGP 画像にする HTML。色はサイトの配色（shared/app/globals.css）と同じ値。
+ * OGP 画像にする HTML。色はサイトの配色（shared/styles/globals.css）と同じ値。
  * タイトルは 4 行まで出し、収まらない分は末尾を「…」にする
  */
 export function ogImageHtml(title: string): string {

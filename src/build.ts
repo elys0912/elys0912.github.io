@@ -49,15 +49,15 @@ const contentDir = path.join(root, CONTENT_DIRECTORY);
  * shared/ の 7 本の名前は portfolio と同じにする。shared/parts/ が同じ名前で class を引き、src/client.js も書き換え後の class 名を直書きしているため
  */
 const CSS_FILES: CssFiles = {
-  globalFile: "shared/app/globals.css",
+  globalFile: "shared/styles/globals.css",
   moduleFiles: {
-    layout: "shared/app/layout.module.css",
-    SiteHeader: "shared/components/SiteHeader.module.css",
-    SiteFooter: "shared/components/SiteFooter.module.css",
-    PostList: "shared/components/PostList.module.css",
-    PostDetail: "shared/components/PostDetail.module.css",
-    TableOfContents: "shared/components/TableOfContents.module.css",
-    MarpDeck: "shared/components/MarpDeck.module.css",
+    layout: "shared/styles/layout.module.css",
+    SiteHeader: "shared/styles/SiteHeader.module.css",
+    SiteFooter: "shared/styles/SiteFooter.module.css",
+    PostList: "shared/styles/PostList.module.css",
+    PostDetail: "shared/styles/PostDetail.module.css",
+    TableOfContents: "shared/styles/TableOfContents.module.css",
+    MarpDeck: "shared/styles/MarpDeck.module.css",
     Sidebar: "src/Sidebar.module.css",
     Tags: "src/Tags.module.css",
     PostExtras: "src/PostExtras.module.css",
