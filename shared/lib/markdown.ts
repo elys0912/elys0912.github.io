@@ -1,5 +1,5 @@
 // 記事本文の Markdown を、サニタイズ済みの HTML 文字列に変換する。
-// ビルド時に Server Component からだけ呼ぶ（変換ライブラリをクライアントのバンドルに入れない）。
+// ビルド時にだけ呼ぶ（変換ライブラリを、ブラウザ用のスクリプトに入れない）。
 
 import type { Element, Root } from "hast";
 import rehypeSanitize, { type Options as SanitizeSchema } from "rehype-sanitize";
