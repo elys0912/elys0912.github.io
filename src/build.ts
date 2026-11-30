@@ -201,7 +201,7 @@ function checkMissingClasses(): void {
 
   const list = unexpected.map((name) => `  - ${name}`).join("\n");
   throw new Error(
-    `src/html.ts か shared/parts/ が引く class が CSS にありません（共有の CSS の class 名が変わったなら src/html.ts を合わせる。意図して無いものは src/build.ts の EXPECTED_MISSING_CLASSES に足す）:\n${list}`,
+    `src/html.ts か shared/parts/ が引く class が CSS にありません（共有の CSS の class 名が変わったなら src/html.ts を合わせる。shared/parts/ が引く class なら、portfolio の側を直して同期で受け取る。意図して無いものは src/build.ts の EXPECTED_MISSING_CLASSES に足す）:\n${list}`,
   );
 }
 
