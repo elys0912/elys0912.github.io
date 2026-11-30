@@ -1,5 +1,5 @@
 // Marp のスライド記事（frontmatter に marp: true がある本文）を HTML と CSS に変換する。
-// ビルド時に Server Component からだけ呼ぶ（marp-core をクライアントのバンドルに入れない）。
+// ビルド時にだけ呼ぶ（marp-core を、ブラウザ用のスクリプトに入れない）。
 //
 // marp-core の出力は rehype-sanitize を通さない。信頼の根拠は「PR を通したリポジトリの content/ の内容」。
 // その代わり、生の HTML は html: false で全部エスケープし、helper script の埋め込みも止める。
