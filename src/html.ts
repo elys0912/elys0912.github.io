@@ -345,7 +345,7 @@ function page({ assets, now }: PageContext, head: HeadOptions, main: string): st
 function headTags({ title, description, path, article, image = OG_IMAGE, noindex }: HeadOptions, assets: Assets): string {
   // <title> と og:title はどちらも「タイトル | サイト名」。タイトルが無いページ（トップ）はサイト名だけ
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-  // og:title は、ページのメタデータを持つページ（トップ、月別とタグの一覧、記事）だけがタイトル入り。404 はサイト名（Next.js 版と同じ）
+  // og:title は、ページのメタデータを持つページ（トップ、月別とタグの一覧、記事）だけがタイトル入り。404 はサイト名（portfolio と同じ）
   const ogTitle = path !== undefined ? fullTitle : SITE_NAME;
   const url = path !== undefined ? absoluteUrl(path) : undefined;
   const imageUrl = absoluteUrl(image.path);

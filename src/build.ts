@@ -46,7 +46,7 @@ const contentDir = path.join(root, CONTENT_DIRECTORY);
 /**
  * 結合する CSS（パスはリポジトリのルートからの相対）。moduleFiles は、CSS Modules のファイル名
  * （.module.css を除いたもの。classOf の第 1 引数）→ ファイル。
- * shared/ の 7 本の名前は portfolio と同じにする。src/client.js が、書き換え後の class 名を直書きしているため
+ * shared/ の 7 本の名前は portfolio と同じにする。shared/parts/ が同じ名前で class を引き、src/client.js も書き換え後の class 名を直書きしているため
  */
 const CSS_FILES: CssFiles = {
   globalFile: "shared/app/globals.css",
@@ -65,7 +65,7 @@ const CSS_FILES: CssFiles = {
 };
 
 /**
- * src/html.ts が引くが、意図して CSS に無い class（"ファイル名.class"）。
+ * src/html.ts と shared/parts/ が引くが、意図して CSS に無い class（"ファイル名.class"）。
  * PostList.main は portfolio のコンポーネントと同じ構造にするために引くが、共有の CSS に定義が無い
  */
 const EXPECTED_MISSING_CLASSES: ReadonlySet<string> = new Set(["PostList.main"]);
@@ -192,7 +192,7 @@ function copyImages(slugs: readonly string[]): number {
 }
 
 /**
- * src/html.ts が classOf で引いた class のうち、CSS に無く、EXPECTED_MISSING_CLASSES にも無いものがあれば例外を投げる。
+ * src/html.ts と shared/parts/ が classOf で引いた class のうち、CSS に無く、EXPECTED_MISSING_CLASSES にも無いものがあれば例外を投げる。
  * CSS に無い class は属性ごと消えるため、portfolio からの同期で共有の CSS の class 名が変わると、見た目だけが黙って崩れる
  */
 function checkMissingClasses(): void {
@@ -201,7 +201,7 @@ function checkMissingClasses(): void {
 
   const list = unexpected.map((name) => `  - ${name}`).join("\n");
   throw new Error(
-    `src/html.ts が引く class が CSS にありません（共有の CSS の class 名が変わったなら src/html.ts を合わせる。意図して無いものは src/build.ts の EXPECTED_MISSING_CLASSES に足す）:\n${list}`,
+    `src/html.ts か shared/parts/ が引く class が CSS にありません（共有の CSS の class 名が変わったなら src/html.ts を合わせる。意図して無いものは src/build.ts の EXPECTED_MISSING_CLASSES に足す）:\n${list}`,
   );
 }
 
