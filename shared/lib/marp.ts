@@ -5,7 +5,7 @@
 // その代わり、生の HTML は html: false で全部エスケープし、helper script の埋め込みも止める。
 // 出力の CSS からは `@import` を除き、外部のファイルを読み込ませない（stripLeadingImports）。
 // ただし、記事は任意の CSS を書ける。style のディレクティブと、本文の <style>（html: false でも Marpit がテーマの CSS として取り込む）
-// のどちらも出力の CSS に入り、url() の外部の画像も残る（CSP の img-src が https: を許す側では読み込まれる）。
+// のどちらも出力の CSS に入り、url() の外部の画像も残る（サイトの CSP の img-src が https: を許していれば読み込まれる）。
 // これも記事が PR を通したリポジトリの content/ の内容であることを前提にしている。外から記事を受け取る経路を作るときは、
 // 出力の CSS の url() を除くなどの対策を先に入れる。
 
@@ -14,7 +14,7 @@ import { Marp } from "@marp-team/marp-core";
 // 本文の先頭にある frontmatter だけを見る（コードブロックの中の marp: true には反応しない）
 const leadingFrontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 
-export interface MarpDeck {
+interface MarpDeck {
   /** `<div class="marpit">` から始まるスライドの HTML */
   html: string;
   /** `div.marpit` の下にスコープされたテーマの CSS */
@@ -30,7 +30,7 @@ export function isMarpMarkdown(markdown: string): boolean {
 const marp = new Marp({
   // Markdown 中の生の HTML は許可せず、文字としてエスケープする
   html: false,
-  // ブラウザ用の helper script を HTML に埋め込まない（MarpDeck が browser() を呼ぶ）
+  // ブラウザ用の helper script を HTML に埋め込まない（parts/marp-deck.ts が、browser script を script の要素で読む）
   script: false,
   // 数式は使うまで無効（MathJax / KaTeX の CSS と依存を出力に入れない）
   math: false,

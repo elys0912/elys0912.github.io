@@ -7,7 +7,7 @@ import { escapeHtml } from "../lib/html.ts";
 import type { PostContent } from "../lib/post-types.ts";
 
 /** パンくずの先頭（一覧のページ）へのリンク */
-export type BreadcrumbRoot = { href: string; label: string };
+type BreadcrumbRoot = { href: string; label: string };
 
 /** afterSummaryHtml は、要約の後ろに足す HTML（主ボタン、タグなど。無ければ空の文字列） */
 export function postHeader(post: PostContent, root: BreadcrumbRoot, afterSummaryHtml: string): string {

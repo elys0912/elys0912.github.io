@@ -1,5 +1,5 @@
 // HTML の文字列を組むための、エスケープと属性の関数。サイトに依らない。
-// ビルド（pages/・parts/）とブラウザ（client/）の両方から読むので、node: と process.env を使わない。
+// ビルドの側から読む。portfolio ではブラウザ用のスクリプトからも読むので、node: と process.env を使わない。
 
 const HTML_ENTITIES: Record<string, string> = {
   "&": "&amp;",
@@ -9,7 +9,7 @@ const HTML_ENTITIES: Record<string, string> = {
   "'": "&#x27;",
 };
 
-/** テキストと属性値のエスケープ（React と同じ 5 文字） */
+/** テキストと属性値のエスケープ（& < > " ' の 5 文字） */
 export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
 }

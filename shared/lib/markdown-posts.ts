@@ -1,5 +1,5 @@
 // 記事の Markdown ファイルを読み、表示に使う形（PostContent）にする。
-// node:fs を使うので、ビルド時・開発サーバーのサーバー側からだけ使い、クライアントのコンポーネントから import しないこと。
+// node:fs を使うので、ビルドの側からだけ使う。ブラウザ用のスクリプトからは import しない。
 //
 // ファイルの形式:
 // - 1 記事 1 ファイル（<slug>.md）。ディレクトリの直下に .md だけを置く。. で始まる .md は読まずにエラーにする
@@ -11,14 +11,12 @@
 // - 作品として読むとき（loadPostDirectory の options.work）だけ、作品の付帯情報 badge、tech、repository を書ける。
 //   ブログ（options を渡さない）では、ほかの知らないキーと同じくエラーにする
 // - ブログ（作品として読まないとき）だけ、記事のタグ tags を書ける。作品では、ほかの知らないキーと同じくエラーにする
-//   （API の取り込み側は作品しか読まず、tags を読まないため）
 // - frontmatter は YAML のうち、parseFrontmatter の規則の範囲だけを読む。範囲の外の書き方は推測せず、エラーにする
 //   （例: draft:true、Draft: true、インデントした draft: true を、下書きと読み損ねて公開しないため）
 // 読めないファイルは理由を warn に渡してスキップする（ビルドを止めたいときは、warn で例外を投げる）。
 //
-// 同じ入力に対する判定を API の取り込み側の検証とそろえている。そろっていることを確かめるケースは
-// markdown-posts.cases.json にあり、テストがそれを流す。
-// ただし、未来の publishedAt と本文の大きさの上限は、API の取り込み側だけが検査する（ここでは読む）。
+// 判定のケースは portfolio の lib/markdown-posts.cases.json にあり、portfolio のテストがそれを流す。
+// 未来の publishedAt と本文の大きさの上限は、ここでは検査しない（そのまま読む）。
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -31,7 +29,7 @@ export const WORK_BADGES = ["play", "live", "oss"] as const;
 export type WorkBadge = (typeof WORK_BADGES)[number];
 
 /** 作品の付帯情報（作品として読んだときだけ付く） */
-export type WorkFields = {
+type WorkFields = {
   /** 無ければ付けない */
   badge?: WorkBadge;
   /** 書いた順。無ければ空 */
@@ -43,12 +41,12 @@ export type WorkFields = {
 /** 作品として読んだ記事 */
 export type WorkPostContent = PostContent & WorkFields;
 
-export type LoadOptions = {
+type LoadOptions = {
   /** 作品として読む（作品の付帯情報 badge、tech、repository を許す） */
   work?: boolean;
 };
 
-export interface ParsedMarkdown {
+interface ParsedMarkdown {
   /** 1 行で書いた値。引用符付きの文字列、真偽値、素の文字列、1 行のリスト（[a, b]。要素は素の文字列） */
   data: Record<string, FrontmatterValue>;
   /** ブロック（`|` や `>`）で書いたキー。値は読まない（Marp の記事では、行をそのまま本文の先頭に残す） */

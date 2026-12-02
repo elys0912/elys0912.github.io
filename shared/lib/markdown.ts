@@ -66,19 +66,11 @@ const processor = unified()
   .use(rehypeStringify)
   .freeze();
 
-/**
- * Markdown をサニタイズ済みの HTML にする（目次の id は付けない）。
- * 本番の表示は renderMarkdownWithHeadings を通る。これはサニタイズと変換の結果を単体で確かめるテストのために公開している
- */
-export function renderMarkdown(markdown: string): string {
-  return String(processor.processSync(markdown));
-}
-
 /** 目次の 1 項目。id は本文の h2 に付けた id */
 export type Heading = { id: string; text: string };
 
 /**
- * renderMarkdown と同じ変換をし、本文の h2 に id を付けて目次の項目と一緒に返す。
+ * Markdown をサニタイズ済みの HTML にし、本文の h2 に id を付けて目次の項目と一緒に返す。
  * id はこちらで決めた連番（section-1, section-2, …）にする。見出しの文字から作らないので、
  * 記事の書き方で既存の id と衝突したり、ページ内の要素を上書きしたりしない。
  */
