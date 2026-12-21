@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "build": "node src/build.ts",
@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@types/hast": "^3.0.5",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "typescript": "^5"
   }
 }
