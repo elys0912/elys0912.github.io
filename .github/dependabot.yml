@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # 実行環境の Node 24 に型定義をそろえる
+      # 実行環境の Node 26 に型定義をそろえる
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
       # TypeScript のメジャーは portfolio と合わせて上げる（shared/ の型の検査を両方で通すため）
